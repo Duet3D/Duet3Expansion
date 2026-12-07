@@ -1350,7 +1350,7 @@ void Platform::InitThermistorFilter(const IoPort& port) noexcept
 // This one is used for direct initialisation of a filter channel
 void Platform::InitThermistorFilter(Pin p, unsigned int adcFilterChannel, bool useAlternateConfig) noexcept
 {
-#if SAMC21 && SUPPORT_SDADC
+#if SAMC21 && SUPPORT_SDADC && HAS_VREF_MONITOR
 	static bool sdadcVrefInitialised = false;
 
 	if (useAlternateConfig && !sdadcVrefInitialised)
