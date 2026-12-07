@@ -882,9 +882,6 @@ void Platform::Init()
 	// Set up the Vref and Vssa filters
 	SetupThermistorFilter(VrefPin, VrefFilterIndex, false);
 	SetupThermistorFilter(VssaPin, VssaFilterIndex, false);
-# if SAMC21 && SUPPORT_SDADC
-	SetupThermistorFilter(VrefPin, SdAdcVrefFilterIndex, true);
-# endif
 #endif
 
 #if HAS_BOARD_THERMISTOR
@@ -1353,6 +1350,17 @@ void Platform::InitThermistorFilter(const IoPort& port) noexcept
 // This one is used for direct initialisation of a filter channel
 void Platform::InitThermistorFilter(Pin p, unsigned int adcFilterChannel, bool useAlternateConfig) noexcept
 {
+#if SAMC21 && SUPPORT_SDADC
+	static bool sdadcVrefInitialised = false;
+
+	if (useAlternateConfig && !sdadcVrefInitialised)
+	{
+		// Enabling the SDADC affects the reading of Vref via the ADC, which affects the temperature readings from the ADC.
+		// So we don't enable the SDADC unless someone wants to use it.
+		sdadcVrefInitialised = true;
+		SetupThermistorFilter(VrefPin, SdAdcVrefFilterIndex, true);
+	}
+#endif
 	ThermistorAveragingFilter& filter = thermistorFilters[adcFilterChannel];
 	filter.Init((1u << AnalogIn::AdcBits) - 1);
 	const AdcInput adcChan = IoPort::PinToAdcInput(p, useAlternateConfig);
