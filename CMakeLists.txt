@@ -17,6 +17,9 @@ set(_dirs
     src/FilamentMonitors
     src/GPIO
     src/Hardware)
+if(DUET_BOARD STREQUAL "ATEIO")
+    list(APPEND _dirs src/Hardware/ATEIO)
+endif()
 if(D3E_DRIVERS)
     list(APPEND _dirs src/Hardware/Drivers)
 endif()
