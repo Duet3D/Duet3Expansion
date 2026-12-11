@@ -33,6 +33,7 @@
 
 # Misc
 /.settings/
+.DS_Store
 
 # Output folders
 /EXP1XD/
@@ -41,6 +42,7 @@
 /EXP3HC-Debug/
 /EXP3HC-Debug-with-bootloader/
 /EXP3HC-Release-no-bootloader/
+/TOOL0DELTA/
 /TOOL1LC/
 /TOOL1LC-Debug/
 /SAMMYC21/
