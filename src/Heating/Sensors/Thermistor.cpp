@@ -83,7 +83,7 @@ GCodeResult Thermistor::Configure(const CanMessageGenericParser& parser, const S
 			beta = ThermistorBeta[adcFilterChannel];
 			shC = ThermistorShC[adcFilterChannel];
 			seriesR = ThermistorSeriesR[adcFilterChannel];
-#elif defined(TOOL1RR)
+#elif defined(TOOL1RR) || defined(TOOL0DELTA)
 			// The temp2 port is the thermistor on the LDC1612 sensor so change its default parameters
 			if (adcFilterChannel == 2)
 			{

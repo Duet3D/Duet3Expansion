@@ -82,7 +82,7 @@ export DEBUG_FLAGS
 .DEFAULT_GOAL := help
 
 # Available build configurations
-CONFIGS := EXP3HC EXP1XD EXP1HCL TOOL1LC SAMMYC21 SZP M23CL F3PTB TOOL1RR TOOLINDX NodeTrix
+CONFIGS := EXP3HC EXP1XD EXP1HCL TOOL1LC SAMMYC21 SZP M23CL F3PTB TOOL1RR TOOL0DELTA TOOLINDX NodeTrix
 
 # Declare all board targets as phony
 .PHONY: $(CONFIGS)
@@ -104,6 +104,7 @@ help:
 	$(Q)echo "  SZP                 - SZP (SAMC21)"
 	$(Q)echo "  TOOL1LC             - Duet 3 Tool 1LC (SAMC21)"
 	$(Q)echo "  TOOL1RR             - Tool 1RR (SAME51)"
+	$(Q)echo "  TOOL0DELTA          - Tool 0DELTA (SAME51)"
 	$(Q)echo "  TOOLINDX            - Tool Index (SAME51)"
 	$(Q)echo "  NodeTrix            - STM32 tool board (STM32H5)"
 	$(Q)echo ""
@@ -245,6 +246,9 @@ ifeq ($(MAKECMDGOALS),TOOL1LC)
 endif
 ifeq ($(MAKECMDGOALS),TOOL1RR)
 -include Makefiles/TOOL1RR.mk
+endif
+ifeq ($(MAKECMDGOALS),TOOL0DELTA)
+-include Makefiles/TOOL0DELTA.mk
 endif
 ifeq ($(MAKECMDGOALS),TOOLINDX)
 -include Makefiles/TOOLINDX.mk
