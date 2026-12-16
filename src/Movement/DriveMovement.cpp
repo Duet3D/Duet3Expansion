@@ -900,7 +900,7 @@ pre(stepsTillRecalc == 0; segments != nullptr)
 }
 
 // Stop a driver that is moving and release its segments. The caller disables interrupts, checks that the drive is not
-// already idle and takes it off its list first, because DeactivateDM chooses the list from the state that this clears
+// already idle and takes it off the active list first
 void DriveMovement::StopDriverFromRemote() noexcept
 {
 	MoveSegment *seg = segments;

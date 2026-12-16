@@ -845,7 +845,11 @@ void Move::PrepareForNextSteps(DriveMovement *stopDm, uint32_t now) noexcept
 				}
 			}
 		}
+# if SUPPORT_PHASE_STEPPING || SUPPORT_CLOSED_LOOP
+		else if (dm2->state != DMState::phaseStepping)					// the phase step loop may have started this DM before its interrupt was serviced
+# else
 		else
+# endif
 		{
 			(void)dm2->CalcNextStepTime(now);							// calculate next step time, which may change the required direction
 		}
@@ -868,7 +872,7 @@ void Move::StopDrivers(uint16_t whichDrives) noexcept
 					if (dms[drive].state != DMState::idle)
 					{
 #if !SINGLE_DRIVER
-						DeactivateDM(&dms[drive]);			// chooses the list from the state, so it must run before that is cleared
+						DeactivateDM(&dms[drive]);
 #endif
 						dms[drive].StopDriverFromRemote();
 					}
@@ -882,11 +886,7 @@ void Move::StopDrivers(uint16_t whichDrives) noexcept
 // Called with interrupts disabled.
 void Move::DeactivateDM(DriveMovement *dmToRemove) noexcept
 {
-#if SUPPORT_PHASE_STEPPING || SUPPORT_CLOSED_LOOP
-	DriveMovement** dmp = dmToRemove->state == DMState::phaseStepping ? &phaseStepDMs : &activeDMs;
-#else
-	DriveMovement** dmp = &activeDMs;
-#endif
+	DriveMovement **dmp = &activeDMs;
 	while (*dmp != nullptr)
 	{
 		DriveMovement * const dm = *dmp;
