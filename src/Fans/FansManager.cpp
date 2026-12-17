@@ -84,6 +84,10 @@ GCodeResult FansManager::ConfigureFanPort(const CanMessageGeneric& msg, const St
 		Fan *oldFan = nullptr;
 		std::swap(oldFan, fans[fanNum]);
 		delete oldFan;
+		if (pinNames.EqualsIgnoreCase(NoPinName))
+		{
+			return GCodeResult::ok;
+		}
 
 		fans[fanNum] = CreateLocalFan(fanNum, pinNames.c_str(), freq, pulsesPerRev, reply);
 		return (fans[fanNum] == nullptr) ? GCodeResult::error : GCodeResult::ok;

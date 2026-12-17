@@ -43,7 +43,13 @@ GCodeResult LedStripManager::HandleM950Led(const CanMessageGeneric &msg, const S
 	LedStripBase*& slot = strips[stripNumber];
 	GCodeResult rslt;
 	WriteLocker lock(ledLock);
-	if (parser.HasParameter('C'))
+	String<StringLength20> pinName;
+	if (parser.GetStringParam('C', pinName.GetRef()) && pinName.EqualsIgnoreCase(NoPinName))
+	{
+		DeleteObject(slot);
+		rslt = GCodeResult::ok;
+	}
+	else if (parser.HasParameter('C'))
 	{
 		// Configuring a new strip
 		DeleteObject(slot);
