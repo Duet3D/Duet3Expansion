@@ -46,6 +46,7 @@ GCodeResult GpioPorts::HandleM950Gpio(const CanMessageGeneric &msg, const String
 	if (parser.GetStringParam('C', pinName.GetRef()))
 	{
 		// Creating or destroying a port
+		port.WriteAnalog(0.0);							// a released pin keeps its last level
 		const bool ok = port.AssignPort(pinName.c_str(), reply, PinUsedBy::gpout, (isServo) ? PinAccess::servo : PinAccess::pwm);
 		if (ok && port.IsValid())
 		{

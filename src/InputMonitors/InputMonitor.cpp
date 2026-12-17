@@ -408,6 +408,7 @@ void InputMonitor::UpdateState(bool newState) noexcept
 		if (!ok)
 		{
 			reply.printf("Failed to activate input monitor on pin %u", newMonitor->port.GetPin());
+			Delete(msg.handle.all);					// the main board discards the handle when it gets the error
 			return GCodeResult::error;
 		}
 		return GCodeResult::ok;

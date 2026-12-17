@@ -2019,6 +2019,7 @@ GCodeResult Move::ProcessM569Point7(const CanMessageGeneric& msg, const StringRe
 	{
 		String<StringLength20> portName;
 		parser.GetStringParam('C', portName.GetRef());
+		EngageBrake(drive);								// a released pin keeps its last level
 # if SUPPORT_BRAKE_PWM
 		if (!brakePwmPorts[drive].AssignPort(portName.c_str(), reply, PinUsedBy::gpout, PinAccess::write0)
 # else
@@ -2026,6 +2027,9 @@ GCodeResult Move::ProcessM569Point7(const CanMessageGeneric& msg, const StringRe
 # endif
 		   )
 		{
+# if SUPPORT_BRAKE_PWM && defined(EXP1HCL)
+			brakeOnPins[drive] = NoPin;
+# endif
 			return GCodeResult::error;
 		}
 		seen = true;

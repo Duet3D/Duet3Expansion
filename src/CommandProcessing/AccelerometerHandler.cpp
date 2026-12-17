@@ -297,6 +297,10 @@ GCodeResult AccelerometerHandler::ProcessConfigRequest(const CanMessageGeneric& 
 
 		csPort.Release();
 		irqPort.Release();
+#if ACCELEROMETER_USES_SPI
+		DeleteObject(accelerometer);					// it would keep using the released pins if the new ones are refused
+		present = false;
+#endif
 		IoPort *const ports[] = { &csPort, &irqPort };
 		PinAccess access[] = { PinAccess::write1, PinAccess::read };
 		const size_t numPortsFound = IoPort::AssignPorts(pinNames.c_str(), reply, PinUsedBy::sensor, 2, ports, access);
