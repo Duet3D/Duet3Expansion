@@ -100,7 +100,7 @@ public:
 	void SetDriveStepsPerMm(size_t drive, float val) noexcept;
 
 #if SUPPORT_SLOW_DRIVERS
-	void SetDriverStepTiming(size_t drive, const float timings[4]) noexcept;
+	GCodeResult SetDriverStepTiming(size_t drive, const float timings[4], const StringRef& reply) noexcept;
 # if SINGLE_DRIVER
 	bool IsSlowDriver() const noexcept { return isSlowDriver; }
 # else

@@ -1732,7 +1732,10 @@ GCodeResult Move::ProcessM569(const CanMessageGeneric& msg, const StringRef& rep
 			reply.copy("bad timing parameter, expected 1 or 4 values");
 			return GCodeResult::error;
 		}
-		SetDriverStepTiming(drive, timings);
+		if (SetDriverStepTiming(drive, timings, reply) != GCodeResult::ok)
+		{
+			return GCodeResult::error;
+		}
 	}
 #endif
 
@@ -2238,8 +2241,19 @@ static inline void UpdateTiming(uint32_t& timing, uint32_t clocks) noexcept
 # endif
 }
 
-void Move::SetDriverStepTiming(size_t drive, const float timings[4]) noexcept
+constexpr float MaxStepPulseTiming = 100.0;							// the step ISR busy-waits this long per step edge
+
+GCodeResult Move::SetDriverStepTiming(size_t drive, const float timings[4], const StringRef& reply) noexcept
 {
+	for (size_t i = 0; i < 4; i++)
+	{
+		if (timings[i] > MaxStepPulseTiming)
+		{
+			reply.printf("step timing values must not exceed %.0fus", (double)MaxStepPulseTiming);
+			return GCodeResult::error;
+		}
+	}
+
 	bool isSlow = false;
 
 # if USE_TC_FOR_STEP
@@ -2329,6 +2343,7 @@ void Move::SetDriverStepTiming(size_t drive, const float timings[4]) noexcept
 # else
 	slowDriversBitmap.SetOrClearBit(drive, isSlow);
 # endif
+	return GCodeResult::ok;
 }
 
 float Move::GetSlowDriverStepHighMicroseconds() const noexcept
