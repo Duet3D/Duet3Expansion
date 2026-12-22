@@ -583,9 +583,28 @@ pre(stepsTillRecalc == 0; segments != nullptr)
 // already idle and takes it off its list first, because DeactivateDM chooses the list from the state that this clears
 void DriveMovement::StopDriverFromRemote() noexcept
 {
+	MoveSegment *seg = segments;
+
+	// The main board reverts us to a whole number of steps from the move start and drops its own step fraction, so we must not keep one either.
+	// DeactivateDM may already have set the state to idle, so the mode must not be taken from the state
+#if SUPPORT_CLOSED_LOOP
+	if (closedLoopControl.IsClosedLoopEnabled())
+	{
+		int32_t timeSinceStart = (int32_t)(StepTimer::GetMovementTimerTicks() - seg->GetStartTime());
+		if (timeSinceStart < 0)
+		{
+			timeSinceStart = 0;
+		}
+		else if ((uint32_t)timeSinceStart > seg->GetDuration())
+		{
+			timeSinceStart = seg->GetDuration();
+		}
+		currentMotorPosition = positionAtSegmentStart + lrintf((u + seg->GetA() * timeSinceStart * 0.5) * timeSinceStart + distanceCarriedForwards);
+	}
+#endif
+	distanceCarriedForwards = 0.0;
 	state = DMState::idle;
-	MoveSegment *seg = nullptr;
-	std::swap(seg, const_cast<MoveSegment*&>(segments));
+	segments = nullptr;
 	segmentsTail = nullptr;
 	segHint = nullptr;
 	MoveSegment::ReleaseAll(seg);
