@@ -22,6 +22,8 @@
 # include "TOOL1LC.h"
 #elif defined(TOOL1RR)
 # include "TOOL1RR.h"
+#elif defined(TOOL1SE)
+# include "TOOL1SE.h"
 #elif defined(EXP1XD)
 # include "EXP1XD.h"
 #elif defined(EXP1HCL)

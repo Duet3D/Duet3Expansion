@@ -30,7 +30,7 @@
 
 static inline Move& GetMoveInstance() noexcept { return reprap.GetMove(); }
 
-#elif defined(EXP3HC) || defined(EXP1HCL) || defined(M23CL) || defined(TOOLINDX) || defined(NODETRIX)
+#elif defined(EXP3HC) || defined(EXP1HCL) || defined(M23CL) || defined(TOOLINDX) || defined(TOOL1SE) || defined(NODETRIX)
 
 static inline Move& GetMoveInstance() noexcept { return *moveInstance; }
 
@@ -58,6 +58,10 @@ static inline Move& GetMoveInstance() noexcept { return *moveInstance; }
 # define TMC_USES_USART		(0)
 # define TMC_USES_SPIDEV	(1)
 # include <SPI/SpiDevice.h>
+#endif
+
+#if TMC_USES_SERCOM && !defined(TMC_SERCOM_MISO_PAD)
+# define TMC_SERCOM_MISO_PAD	3					// most boards that use a SERCOM have MISO on pad 3
 #endif
 
 #if SUPPORT_TMC51xx
@@ -2111,7 +2115,7 @@ void SmartDrivers::Init() noexcept
 
 #if TMC_USES_SERCOM
 	// Set up the SERCOM
-	const uint32_t regCtrlA = SERCOM_SPI_CTRLA_MODE(3) | SERCOM_SPI_CTRLA_DIPO(3) | SERCOM_SPI_CTRLA_DOPO(0) | SERCOM_SPI_CTRLA_FORM(0)
+	const uint32_t regCtrlA = SERCOM_SPI_CTRLA_MODE(3) | SERCOM_SPI_CTRLA_DIPO(TMC_SERCOM_MISO_PAD) | SERCOM_SPI_CTRLA_DOPO(0) | SERCOM_SPI_CTRLA_FORM(0)
 							| SERCOM_SPI_CTRLA_CPOL | SERCOM_SPI_CTRLA_CPHA;
 	const uint32_t regCtrlB = 0;											// 8 bits, slave select disabled, receiver disabled for now
 # if !SAMC21
