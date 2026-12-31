@@ -16,7 +16,7 @@
  *
  *  Before we start detecting contact we wait for the amplifier to stabilise and then check that the bridge output voltage is in range. We report the result
  *  by flashing the LED using the same codes as the Smart Effector. If the test fails then we repeat it until it passes. Unlike the Smart Effector,
- *  after a failure we report that the probe is triggered until the test passes, so that the main board will refuse to start a probing move.
+ *  we report that the probe is triggered until the test has passed, so that the main board will refuse to start a probing move.
  *  After the test has passed the LED indicates contact. The Smart Effector also checks its supply voltage, but on this board the bridge supply isn't connected to the MCU.
  *  If the bridge supply is wrong then the bridge output will be wrong too.
  */
@@ -91,7 +91,7 @@ namespace StrainGauge
 	// Variables shared between tasks
 	static volatile int32_t filteredReading = 0;			// latest reading of the amplifier output via the slow filter
 	static volatile int32_t peakReading = 0;				// highest reading above the average since we last reported diagnostics
-	static volatile bool triggered = false;
+	static volatile bool triggered = true;					// we report triggered until the self test has passed
 	static volatile SelfTestResult selfTestResult = SelfTestResult::notDone;
 	static InputMonitor * volatile inputMonitor = nullptr;	// the input monitor that is using the strain gauge, or null
 
@@ -106,7 +106,7 @@ namespace StrainGauge
 	// Update the LED. We leave it off for one flash time before the first flash and for an extra one after the last flash, to separate the code from other uses of the LED.
 	static void UpdateLed(uint32_t now) noexcept
 	{
-		bool ledOn = triggered && state == State::running;	// don't light the LED if we are reporting triggered because the self test failed
+		bool ledOn = triggered && state == State::running;	// don't light the LED if we are reporting triggered because the self test hasn't passed
 		if (numFlashesWanted != 0)
 		{
 			const uint32_t phase = (now - whenFlashingStarted)/LedFlashMillis;
