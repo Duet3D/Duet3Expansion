@@ -141,8 +141,8 @@ constexpr size_t NumDrivers = 0;
 # define SUPPORT_ADS131M02				0
 #endif
 
-#ifndef SUPPORT_STRAIN_GAUGE
-# define SUPPORT_STRAIN_GAUGE			0
+#ifndef SUPPORT_STRAIN_EFFECTOR
+# define SUPPORT_STRAIN_EFFECTOR		0
 #endif
 
 #ifndef SUPPORT_LOADCELL_DIAGNOSTICS

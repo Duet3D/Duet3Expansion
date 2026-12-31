@@ -27,7 +27,7 @@
 # include <Platform/LedStatusControl.h>
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 # include <InputMonitors/StrainGauge.h>
 #endif
 
@@ -116,7 +116,7 @@ bool IoPort::SetMode(PinAccess access) noexcept
 	}
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	// The strain gauge is a virtual pin that is always enabled and can only be used as a digital input
 	if (IsStrainGauge())
 	{
@@ -211,7 +211,7 @@ bool IoPort::ReadDigital() const noexcept
 {
 	if (IsValid())
 	{
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 		if (IsStrainGauge())
 		{
 			return StrainGauge::IsTriggered();

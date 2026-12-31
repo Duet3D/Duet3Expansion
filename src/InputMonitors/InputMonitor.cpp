@@ -25,7 +25,7 @@
 # include <Platform/Platform.h>
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 # include "StrainGauge.h"
 #endif
 
@@ -54,7 +54,7 @@ InputMonitor::~InputMonitor()
 		Platform::GetLoadCellAdc()->Deactivate();	// make sure that the load cell ADC doesn't retain a pointer to this object
 	}
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	if (port.IsStrainGauge())
 	{
 		StrainGauge::Deactivate();					// make sure that the strain gauge doesn't retain a pointer to this object
@@ -79,7 +79,7 @@ bool InputMonitor::Activate() noexcept
 			}
 			else
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 			if (port.IsStrainGauge())
 			{
 				state = StrainGauge::Activate(*this);
@@ -154,7 +154,7 @@ void InputMonitor::Deactivate() noexcept
 			}
 			else
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 			if (port.IsStrainGauge())
 			{
 				StrainGauge::Deactivate();
@@ -201,7 +201,7 @@ bool InputMonitor::ReachedThreshold(int32_t reading) const noexcept
 // The baseline is zero unless the handle has been tared, so most handles still report the raw reading
 int32_t InputMonitor::GetAnalogValue() const noexcept
 {
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	if (port.IsStrainGauge())
 	{
 		return (port.ReadDigital()) ? std::numeric_limits<int32_t>::max() : 0;		// the strain gauge has no debouncer
@@ -317,7 +317,7 @@ void InputMonitor::AnalogInterrupt(int32_t reading) noexcept
 	}
 }
 
-#if SUPPORT_AS5601 || SUPPORT_STRAIN_GAUGE
+#if SUPPORT_AS5601 || SUPPORT_STRAIN_EFFECTOR
 
 void InputMonitor::UpdateState(bool newState) noexcept
 {
@@ -432,7 +432,7 @@ void InputMonitor::UpdateState(bool newState) noexcept
 			return GCodeResult::error;
 		}
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 		// The strain gauge code passes the state directly to UpdateState, so '!' would invert only the reported value
 		if (newMonitor->port.IsStrainGauge() && newMonitor->port.GetTotalInvert())
 		{
@@ -450,7 +450,7 @@ void InputMonitor::UpdateState(bool newState) noexcept
 			reply.printf("Failed to activate input monitor on pin %u", newMonitor->port.GetPin());
 			return GCodeResult::error;
 		}
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 		// This is only a warning because the self test is repeated until it passes
 		if (newMonitor->port.IsStrainGauge() && StrainGauge::SelfTestFailed(reply))
 		{

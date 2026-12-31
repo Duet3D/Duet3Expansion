@@ -102,7 +102,7 @@ public:
 	bool IsAds131M02() const noexcept { return IsValid() && PinTable[pin].adc == AdcInput::ads131m02; }
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	bool IsStrainGauge() const noexcept { return pin == StrainGaugePin; }
 #endif
 

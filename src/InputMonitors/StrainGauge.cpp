@@ -23,7 +23,7 @@
 
 #include "StrainGauge.h"
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 
 #include "InputMonitor.h"
 #include <AnalogIn.h>

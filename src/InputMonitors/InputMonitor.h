@@ -27,7 +27,7 @@ public:
 	InputMonitor() noexcept { }
 	~InputMonitor();
 
-#if SUPPORT_AS5601 || SUPPORT_STRAIN_GAUGE
+#if SUPPORT_AS5601 || SUPPORT_STRAIN_EFFECTOR
 	void UpdateState(bool newState) noexcept;
 #endif
 

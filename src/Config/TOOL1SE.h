@@ -101,7 +101,7 @@ constexpr Pin DriverDiagPins[NumDrivers] = { PortAPin(21) };
 #define SUPPORT_LDC1612			0											// no LDC1612 on this board, and no clock output or interrupt input for an external one
 #define SUPPORT_AS5601			1											// support direct-connected magnetic filament monitor encoder chip
 #define SUPPORT_TCA6408A		1											// support button and LEDs on filament monitor via TCA6408A chip
-#define SUPPORT_STRAIN_GAUGE	1											// support Smart Effector strain gauge
+#define SUPPORT_STRAIN_EFFECTOR	1											// support Smart Effector strain gauge
 #define SUPPORT_DMA_NEOPIXEL	1
 #define NEOPIXEL_USES_QSPI		1											// Neopixel output is QSPI data 0
 
@@ -183,7 +183,7 @@ constexpr uint16_t AS5601_I2CAddress = 0x36;				// I2C address of the AS5601
 constexpr uint16_t TCA6408A_I2CAddress = 0x20;				// I2C address of the TCA6408A (ADDR pin is tied to ground)
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 // Nothing else on this board uses ADC1. If we used it for other inputs too then the strain gauge would be read less often.
 constexpr Pin StrainSignalPin = PortBPin(8);				// strain gauge amplifier output
 constexpr Pin StrainFilteredPin = PortBPin(9);				// strain gauge amplifier output via the slow filter
@@ -270,14 +270,14 @@ constexpr PinDescription PinTable[] =
 #if SUPPORT_TCA6408A
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"i2c.mfm.button" },	// AS5601+TCA6408A filament monitor connected via I2C
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"strain"		},	// strain gauge contact detection, uses PB08 and PB09
 #endif
 };
 
 constexpr size_t NumPins = ARRAY_SIZE(PinTable);
 constexpr size_t NumRealPins = 32 + 24;			// 32 pins on port A (some missing), 24 on port B (many missing)
-constexpr size_t NumVirtualPins = SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A + SUPPORT_STRAIN_GAUGE;
+constexpr size_t NumVirtualPins = SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A + SUPPORT_STRAIN_EFFECTOR;
 
 static_assert(NumPins == NumRealPins + NumVirtualPins);
 
@@ -293,7 +293,7 @@ constexpr Pin MfmPin = NumRealPins + SUPPORT_LIS3DH;				// pin number when the u
 constexpr Pin MfmButtonPin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601;	// pin number when the user selects magnetic filament monitor button on I2C bus
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 constexpr Pin StrainGaugePin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A;	// pin number when the user selects the strain gauge
 #endif
 

@@ -12,7 +12,7 @@
 
 #include <RepRapFirmware.h>
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 
 class InputMonitor;
 

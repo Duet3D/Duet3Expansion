@@ -46,7 +46,7 @@
 # include <CommandProcessing/MFMHandler.h>
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 # include <InputMonitors/StrainGauge.h>
 #endif
 
@@ -941,7 +941,7 @@ void Platform::Init()
 #if SUPPORT_ADS131M02
 	loadCellAdc = new ADS131M02;
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 	StrainGauge::Init();
 #endif
 #if SUPPORT_LP5817

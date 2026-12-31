@@ -49,7 +49,7 @@
 # include "MFMHandler.h"
 #endif
 
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 # include <InputMonitors/StrainGauge.h>
 #endif
 
@@ -659,7 +659,7 @@ static GCodeResult GetInfo(const CanMessageReturnInfo& msg, const StringRef& rep
 #if SUPPORT_AS5601
 		MFMHandler::AppendDiagnostics(reply);
 #endif
-#if SUPPORT_STRAIN_GAUGE
+#if SUPPORT_STRAIN_EFFECTOR
 		StrainGauge::AppendDiagnostics(reply);
 #endif
 #if NUM_I2C_CHANNELS != 0
