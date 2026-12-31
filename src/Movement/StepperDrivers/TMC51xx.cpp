@@ -66,7 +66,6 @@ static inline Move& GetMoveInstance() noexcept { return *moveInstance; }
 # define TMC_TYPE	2240
 #endif
 
-constexpr float MinimumMotorCurrent = 50.0;
 constexpr float MinimumOpenLoadMotorCurrent = 500;			// minimum current in mA for the open load status to be taken seriously
 constexpr uint32_t DefaultMicrosteppingShift = 4;			// x16 microstepping
 constexpr bool DefaultInterpolation = true;					// interpolation enabled
@@ -1234,7 +1233,7 @@ void TmcDriverState::AppendLutCorrections(const StringRef& reply) const noexcept
 // Set the motor current
 void TmcDriverState::SetCurrent(float current) noexcept
 {
-	motorCurrent = constrain<float>(current, MinimumMotorCurrent, MaxMotorCurrent);
+	motorCurrent = constrain<float>(current, 0.0, MaxMotorCurrent);
 #if SUPPORT_PHASE_STEPPING || SUPPORT_CLOSED_LOOP
 	maxStandstillCurrentFraction = (current <= MaxStandstillCurrent) ? 1.0 : MaxStandstillCurrent/current;
 #endif
