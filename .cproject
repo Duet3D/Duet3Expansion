@@ -3594,9 +3594,6 @@
 		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.;cdt.managedbuild.tool.gnu.cross.cpp.compiler.2041098803;cdt.managedbuild.tool.gnu.cpp.compiler.input.93096382">
 			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.1816698285;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.1816698285.;cdt.managedbuild.tool.gnu.cross.cpp.compiler.367745844;cdt.managedbuild.tool.gnu.cpp.compiler.input.408392030">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
 		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.291530395.820620790;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.291530395.820620790.;cdt.managedbuild.tool.gnu.cross.c.compiler.819367520;cdt.managedbuild.tool.gnu.c.compiler.input.1891098424">
 			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
@@ -3670,9 +3667,6 @@
 			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
 		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.;cdt.managedbuild.tool.gnu.cross.c.compiler.957804307;cdt.managedbuild.tool.gnu.c.compiler.input.1048429800">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.1816698285;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.733752523.1816698285.;cdt.managedbuild.tool.gnu.cross.c.compiler.123999398;cdt.managedbuild.tool.gnu.c.compiler.input.381571356">
 			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
 		<scannerConfigBuildInfo instanceId="cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.1094017193.1663699457;cdt.managedbuild.config.gnu.cross.exe.release.1668726908.1420356148.1345779029.1094017193.1663699457.;cdt.managedbuild.tool.gnu.cross.c.compiler.1469487321;cdt.managedbuild.tool.gnu.c.compiler.input.26989708">

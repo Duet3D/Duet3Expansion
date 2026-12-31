@@ -46,6 +46,10 @@
 # include <CommandProcessing/MFMHandler.h>
 #endif
 
+#if SUPPORT_STRAIN_GAUGE
+# include <InputMonitors/StrainGauge.h>
+#endif
+
 #if SUPPORT_CLOSED_LOOP
 # include <ClosedLoop/ClosedLoop.h>
 #endif
@@ -936,6 +940,9 @@ void Platform::Init()
 
 #if SUPPORT_ADS131M02
 	loadCellAdc = new ADS131M02;
+#endif
+#if SUPPORT_STRAIN_GAUGE
+	StrainGauge::Init();
 #endif
 #if SUPPORT_LP5817
 	ledStatusControl = new LedStatusControl(LP5817_I2CChannel);

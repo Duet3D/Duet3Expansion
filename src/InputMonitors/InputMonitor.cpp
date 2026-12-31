@@ -25,6 +25,10 @@
 # include <Platform/Platform.h>
 #endif
 
+#if SUPPORT_STRAIN_GAUGE
+# include "StrainGauge.h"
+#endif
+
 // Time constant of the rolling average that a tare latches, as a power of 2 samples. At the load cell's ~1300Hz this is about 50ms,
 // which divides the +/-50 count noise by 8 without making the tare stale if the head has just moved
 constexpr unsigned int AverageShift = 6;
@@ -50,6 +54,12 @@ InputMonitor::~InputMonitor()
 		Platform::GetLoadCellAdc()->Deactivate();	// make sure that the load cell ADC doesn't retain a pointer to this object
 	}
 #endif
+#if SUPPORT_STRAIN_GAUGE
+	if (port.IsStrainGauge())
+	{
+		StrainGauge::Deactivate();					// make sure that the strain gauge doesn't retain a pointer to this object
+	}
+#endif
 }
 
 // Activate the monitor returning true if successful
@@ -66,6 +76,13 @@ bool InputMonitor::Activate() noexcept
 			if (port.GetPin() == MfmButtonPin)
 			{
 				state = MFMHandler::EnableButton(this);
+			}
+			else
+#endif
+#if SUPPORT_STRAIN_GAUGE
+			if (port.IsStrainGauge())
+			{
+				state = StrainGauge::Activate(*this);
 			}
 			else
 #endif
@@ -137,6 +154,13 @@ void InputMonitor::Deactivate() noexcept
 			}
 			else
 #endif
+#if SUPPORT_STRAIN_GAUGE
+			if (port.IsStrainGauge())
+			{
+				StrainGauge::Deactivate();
+			}
+			else
+#endif
 			{
 				port.DetachInterrupt();
 			}
@@ -177,6 +201,12 @@ bool InputMonitor::ReachedThreshold(int32_t reading) const noexcept
 // The baseline is zero unless the handle has been tared, so most handles still report the raw reading
 int32_t InputMonitor::GetAnalogValue() const noexcept
 {
+#if SUPPORT_STRAIN_GAUGE
+	if (port.IsStrainGauge())
+	{
+		return (port.ReadDigital()) ? std::numeric_limits<int32_t>::max() : 0;		// the strain gauge has no debouncer
+	}
+#endif
 	return (!IsDigital()) ? (int32_t)constrain<int64_t>((int64_t)port.ReadAnalog() - baseline, std::numeric_limits<int32_t>::min(), std::numeric_limits<int32_t>::max())
 #if SAME5x
 			: port.ReadDebouncedDigital()
@@ -287,7 +317,7 @@ void InputMonitor::AnalogInterrupt(int32_t reading) noexcept
 	}
 }
 
-#if SUPPORT_AS5601
+#if SUPPORT_AS5601 || SUPPORT_STRAIN_GAUGE
 
 void InputMonitor::UpdateState(bool newState) noexcept
 {
@@ -296,6 +326,7 @@ void InputMonitor::UpdateState(bool newState) noexcept
 		state = newState;
 		if (active)
 		{
+			whenStateChanged = StepTimer::GetTimerTicks();
 			sendDue = true;
 			CanInterface::WakeAsyncSender();
 		}
@@ -401,6 +432,15 @@ void InputMonitor::UpdateState(bool newState) noexcept
 			return GCodeResult::error;
 		}
 #endif
+#if SUPPORT_STRAIN_GAUGE
+		// The strain gauge code passes the state directly to UpdateState, so '!' would invert only the reported value
+		if (newMonitor->port.IsStrainGauge() && newMonitor->port.GetTotalInvert())
+		{
+			reply.copy("Pin inversion is not supported on the strain gauge input");
+			delete newMonitor;
+			return GCodeResult::error;
+		}
+#endif
 		newMonitor->next = monitorsList;
 		monitorsList = newMonitor;
 		const bool ok = newMonitor->Activate();
@@ -410,6 +450,13 @@ void InputMonitor::UpdateState(bool newState) noexcept
 			reply.printf("Failed to activate input monitor on pin %u", newMonitor->port.GetPin());
 			return GCodeResult::error;
 		}
+#if SUPPORT_STRAIN_GAUGE
+		// This is only a warning because the self test is repeated until it passes
+		if (newMonitor->port.IsStrainGauge() && StrainGauge::SelfTestFailed(reply))
+		{
+			return GCodeResult::warning;
+		}
+#endif
 		return GCodeResult::ok;
 	}
 

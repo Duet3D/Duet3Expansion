@@ -102,6 +102,10 @@ public:
 	bool IsAds131M02() const noexcept { return IsValid() && PinTable[pin].adc == AdcInput::ads131m02; }
 #endif
 
+#if SUPPORT_STRAIN_GAUGE
+	bool IsStrainGauge() const noexcept { return pin == StrainGaugePin; }
+#endif
+
 	bool AttachInterrupt(StandardCallbackFunction callback, InterruptMode mode, CallbackParameter param) const noexcept;
 	void DetachInterrupt() const noexcept;
 	bool SetAnalogCallback(AnalogInCallbackFunction fn, CallbackParameter cbp, uint32_t ticksPerCall) noexcept;

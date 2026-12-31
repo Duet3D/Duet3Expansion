@@ -101,6 +101,7 @@ constexpr Pin DriverDiagPins[NumDrivers] = { PortAPin(21) };
 #define SUPPORT_LDC1612			0											// no LDC1612 on this board, and no clock output or interrupt input for an external one
 #define SUPPORT_AS5601			1											// support direct-connected magnetic filament monitor encoder chip
 #define SUPPORT_TCA6408A		1											// support button and LEDs on filament monitor via TCA6408A chip
+#define SUPPORT_STRAIN_GAUGE	1											// support Smart Effector strain gauge
 #define SUPPORT_DMA_NEOPIXEL	1
 #define NEOPIXEL_USES_QSPI		1											// Neopixel output is QSPI data 0
 
@@ -182,6 +183,13 @@ constexpr uint16_t AS5601_I2CAddress = 0x36;				// I2C address of the AS5601
 constexpr uint16_t TCA6408A_I2CAddress = 0x20;				// I2C address of the TCA6408A (ADDR pin is tied to ground)
 #endif
 
+#if SUPPORT_STRAIN_GAUGE
+// Nothing else on this board uses ADC1. If we used it for other inputs too then the strain gauge would be read less often.
+constexpr Pin StrainSignalPin = PortBPin(8);				// strain gauge amplifier output
+constexpr Pin StrainFilteredPin = PortBPin(9);				// strain gauge amplifier output via the slow filter
+constexpr Pin StrainLedPin = PortBPin(11);					// comms LED, active high, used to report the self test result and nozzle contact
+#endif
+
 constexpr Pin NeopixelOutPin = PortAPin(8);
 constexpr GpioPinFunction NeopixelOutPinFunction = GpioPinFunction::H;
 
@@ -238,7 +246,7 @@ constexpr PinDescription PinTable[] =
 	{ TcOutput::none,	TccOutput::none,	AdcInput::adc1_0,	SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB08 strain gauge amplifier output
 	{ TcOutput::none,	TccOutput::none,	AdcInput::adc1_1,	SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB09 strain gauge amplifier output via slow filter
 	{ TcOutput::none,	TccOutput::tcc0_4F,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"out0"			},	// PB10 OUT0 hot end heater
-	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"commsled"		},	// PB11 comms LED, active high
+	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB11 comms LED, active high, controlled by the strain gauge code
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB12 not on chip
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB13 not on chip
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	nullptr			},	// PB14 not on chip
@@ -262,11 +270,14 @@ constexpr PinDescription PinTable[] =
 #if SUPPORT_TCA6408A
 	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"i2c.mfm.button" },	// AS5601+TCA6408A filament monitor connected via I2C
 #endif
+#if SUPPORT_STRAIN_GAUGE
+	{ TcOutput::none,	TccOutput::none,	AdcInput::none,		SercomIo::none,		SercomIo::none,		Nx,	"strain"		},	// strain gauge contact detection, uses PB08 and PB09
+#endif
 };
 
 constexpr size_t NumPins = ARRAY_SIZE(PinTable);
 constexpr size_t NumRealPins = 32 + 24;			// 32 pins on port A (some missing), 24 on port B (many missing)
-constexpr size_t NumVirtualPins = SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A;
+constexpr size_t NumVirtualPins = SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A + SUPPORT_STRAIN_GAUGE;
 
 static_assert(NumPins == NumRealPins + NumVirtualPins);
 
@@ -280,6 +291,10 @@ constexpr Pin MfmPin = NumRealPins + SUPPORT_LIS3DH;				// pin number when the u
 
 #if SUPPORT_TCA6408A
 constexpr Pin MfmButtonPin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601;	// pin number when the user selects magnetic filament monitor button on I2C bus
+#endif
+
+#if SUPPORT_STRAIN_GAUGE
+constexpr Pin StrainGaugePin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A;	// pin number when the user selects the strain gauge
 #endif
 
 // Timer/counter used to generate step pulses and other sub-millisecond timings

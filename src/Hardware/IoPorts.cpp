@@ -27,6 +27,10 @@
 # include <Platform/LedStatusControl.h>
 #endif
 
+#if SUPPORT_STRAIN_GAUGE
+# include <InputMonitors/StrainGauge.h>
+#endif
+
 #if SUPPORT_INDUCTIVE_HEATER
 # include <Platform/InductiveHeaterPort.h>
 #endif
@@ -109,6 +113,14 @@ bool IoPort::SetMode(PinAccess access) noexcept
 	if (pin >= NumRealPins)
 	{
 		return access == PinAccess::readAnalog;
+	}
+#endif
+
+#if SUPPORT_STRAIN_GAUGE
+	// The strain gauge is a virtual pin that is always enabled and can only be used as a digital input
+	if (IsStrainGauge())
+	{
+		return access == PinAccess::read;
 	}
 #endif
 
@@ -199,6 +211,12 @@ bool IoPort::ReadDigital() const noexcept
 {
 	if (IsValid())
 	{
+#if SUPPORT_STRAIN_GAUGE
+		if (IsStrainGauge())
+		{
+			return StrainGauge::IsTriggered();
+		}
+#endif
 		const bool b = ReadPin(pin);
 		return (totalInvert) ? !b : b;
 	}
