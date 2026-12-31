@@ -1,5 +1,5 @@
 /*
- * StrainGauge.h
+ * StrainEffector.h
  *
  *  Created on: 31 Dec 2026
  *      Author: David
@@ -7,8 +7,8 @@
  *  Nozzle contact detection using a Smart Effector strain gauge and amplifier connected to two ADC inputs of the MCU
  */
 
-#ifndef SRC_INPUTMONITORS_STRAINGAUGE_H_
-#define SRC_INPUTMONITORS_STRAINGAUGE_H_
+#ifndef SRC_INPUTMONITORS_STRAINEFFECTOR_H_
+#define SRC_INPUTMONITORS_STRAINEFFECTOR_H_
 
 #include <RepRapFirmware.h>
 
@@ -16,7 +16,7 @@
 
 class InputMonitor;
 
-namespace StrainGauge
+namespace StrainEffector
 {
 	void Init() noexcept;									// start taking readings, call this after initialising the analog input subsystem
 	bool IsTriggered() noexcept;							// return true if we have detected nozzle contact
@@ -28,4 +28,4 @@ namespace StrainGauge
 
 #endif
 
-#endif /* SRC_INPUTMONITORS_STRAINGAUGE_H_ */
+#endif /* SRC_INPUTMONITORS_STRAINEFFECTOR_H_ */

@@ -1,5 +1,5 @@
 /*
- * StrainGauge.cpp
+ * StrainEffector.cpp
  *
  *  Created on: 31 Dec 2026
  *      Author: David
@@ -21,7 +21,7 @@
  *  If the bridge supply is wrong then the bridge output will be wrong too.
  */
 
-#include "StrainGauge.h"
+#include "StrainEffector.h"
 
 #if SUPPORT_STRAIN_EFFECTOR
 
@@ -29,7 +29,7 @@
 #include <AnalogIn.h>
 #include <Hardware/IoPorts.h>
 
-namespace StrainGauge
+namespace StrainEffector
 {
 	constexpr float MillivoltsPerCount = 3300.0/(1 << AnalogIn::AdcBits);
 
@@ -215,7 +215,7 @@ namespace StrainGauge
 	}
 }
 
-void StrainGauge::Init() noexcept
+void StrainEffector::Init() noexcept
 {
 	EnterState(State::settling, millis());
 	IoPort::SetPinMode(StrainLedPin, OUTPUT_LOW);
@@ -228,39 +228,39 @@ void StrainGauge::Init() noexcept
 	AnalogIn::EnableChannel(PinToAdcChannel(StrainFilteredPin), FilteredCallback, CallbackParameter(), 0);
 }
 
-bool StrainGauge::IsTriggered() noexcept
+bool StrainEffector::IsTriggered() noexcept
 {
 	return triggered;
 }
 
-bool StrainGauge::Activate(InputMonitor& monitor) noexcept
+bool StrainEffector::Activate(InputMonitor& monitor) noexcept
 {
 	inputMonitor = &monitor;
 	return triggered;
 }
 
-void StrainGauge::Deactivate() noexcept
+void StrainEffector::Deactivate() noexcept
 {
 	inputMonitor = nullptr;
 }
 
-bool StrainGauge::SelfTestFailed(const StringRef& reply) noexcept
+bool StrainEffector::SelfTestFailed(const StringRef& reply) noexcept
 {
 	const SelfTestResult result = selfTestResult;			// capture volatile variable
 	if (result == SelfTestResult::notDone || result == SelfTestResult::ok)
 	{
 		return false;
 	}
-	reply.lcatf("Strain gauge self test failed, bridge output is too %s", (result == SelfTestResult::bridgeOutputTooHigh) ? "high" : "low");
+	reply.lcatf("Strain effector self test failed, bridge output is too %s", (result == SelfTestResult::bridgeOutputTooHigh) ? "high" : "low");
 	return true;
 }
 
 // Report the bridge output, and the peak reading in Smart Effector sensitivity units. If there has been no nozzle contact then the peak reading is the noise level.
-void StrainGauge::AppendDiagnostics(const StringRef& reply) noexcept
+void StrainEffector::AppendDiagnostics(const StringRef& reply) noexcept
 {
 	if (!SelfTestFailed(reply))
 	{
-		reply.lcatf("Strain gauge self test %s", (selfTestResult == SelfTestResult::ok) ? "passed" : "not done yet");
+		reply.lcatf("Strain effector self test %s", (selfTestResult == SelfTestResult::ok) ? "passed" : "not done yet");
 	}
 	const float peak = (float)peakReading/CountsPerSensitivityUnit;
 	peakReading = 0;

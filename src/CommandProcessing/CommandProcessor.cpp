@@ -50,7 +50,7 @@
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-# include <InputMonitors/StrainGauge.h>
+# include <InputMonitors/StrainEffector.h>
 #endif
 
 #if SUPPORT_LOADCELL_DIAGNOSTICS
@@ -660,7 +660,7 @@ static GCodeResult GetInfo(const CanMessageReturnInfo& msg, const StringRef& rep
 		MFMHandler::AppendDiagnostics(reply);
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-		StrainGauge::AppendDiagnostics(reply);
+		StrainEffector::AppendDiagnostics(reply);
 #endif
 #if NUM_I2C_CHANNELS != 0
 		for (unsigned int i = 0; i < NUM_I2C_CHANNELS; ++i)

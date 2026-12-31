@@ -26,7 +26,7 @@
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-# include "StrainGauge.h"
+# include "StrainEffector.h"
 #endif
 
 // Time constant of the rolling average that a tare latches, as a power of 2 samples. At the load cell's ~1300Hz this is about 50ms,
@@ -55,9 +55,9 @@ InputMonitor::~InputMonitor()
 	}
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-	if (port.IsStrainGauge())
+	if (port.IsStrainEffector())
 	{
-		StrainGauge::Deactivate();					// make sure that the strain gauge doesn't retain a pointer to this object
+		StrainEffector::Deactivate();				// make sure that the strain effector doesn't retain a pointer to this object
 	}
 #endif
 }
@@ -80,9 +80,9 @@ bool InputMonitor::Activate() noexcept
 			else
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-			if (port.IsStrainGauge())
+			if (port.IsStrainEffector())
 			{
-				state = StrainGauge::Activate(*this);
+				state = StrainEffector::Activate(*this);
 			}
 			else
 #endif
@@ -155,9 +155,9 @@ void InputMonitor::Deactivate() noexcept
 			else
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-			if (port.IsStrainGauge())
+			if (port.IsStrainEffector())
 			{
-				StrainGauge::Deactivate();
+				StrainEffector::Deactivate();
 			}
 			else
 #endif
@@ -202,9 +202,9 @@ bool InputMonitor::ReachedThreshold(int32_t reading) const noexcept
 int32_t InputMonitor::GetAnalogValue() const noexcept
 {
 #if SUPPORT_STRAIN_EFFECTOR
-	if (port.IsStrainGauge())
+	if (port.IsStrainEffector())
 	{
-		return (port.ReadDigital()) ? std::numeric_limits<int32_t>::max() : 0;		// the strain gauge has no debouncer
+		return (port.ReadDigital()) ? std::numeric_limits<int32_t>::max() : 0;		// the strain effector has no debouncer
 	}
 #endif
 	return (!IsDigital()) ? (int32_t)constrain<int64_t>((int64_t)port.ReadAnalog() - baseline, std::numeric_limits<int32_t>::min(), std::numeric_limits<int32_t>::max())
@@ -433,10 +433,10 @@ void InputMonitor::UpdateState(bool newState) noexcept
 		}
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-		// The strain gauge code passes the state directly to UpdateState, so '!' would invert only the reported value
-		if (newMonitor->port.IsStrainGauge() && newMonitor->port.GetTotalInvert())
+		// The strain effector code passes the state directly to UpdateState, so '!' would invert only the reported value
+		if (newMonitor->port.IsStrainEffector() && newMonitor->port.GetTotalInvert())
 		{
-			reply.copy("Pin inversion is not supported on the strain gauge input");
+			reply.copy("Pin inversion is not supported on the strain effector input");
 			delete newMonitor;
 			return GCodeResult::error;
 		}
@@ -452,7 +452,7 @@ void InputMonitor::UpdateState(bool newState) noexcept
 		}
 #if SUPPORT_STRAIN_EFFECTOR
 		// This is only a warning because the self test is repeated until it passes
-		if (newMonitor->port.IsStrainGauge() && StrainGauge::SelfTestFailed(reply))
+		if (newMonitor->port.IsStrainEffector() && StrainEffector::SelfTestFailed(reply))
 		{
 			return GCodeResult::warning;
 		}

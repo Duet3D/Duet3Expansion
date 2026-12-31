@@ -103,7 +103,7 @@ public:
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-	bool IsStrainGauge() const noexcept { return pin == StrainGaugePin; }
+	bool IsStrainEffector() const noexcept { return pin == StrainEffectorPin; }
 #endif
 
 	bool AttachInterrupt(StandardCallbackFunction callback, InterruptMode mode, CallbackParameter param) const noexcept;

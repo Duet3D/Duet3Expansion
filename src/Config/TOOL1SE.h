@@ -294,7 +294,7 @@ constexpr Pin MfmButtonPin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601;	// p
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-constexpr Pin StrainGaugePin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A;	// pin number when the user selects the strain gauge
+constexpr Pin StrainEffectorPin = NumRealPins + SUPPORT_LIS3DH + SUPPORT_AS5601 + SUPPORT_TCA6408A;	// pin number when the user selects the strain effector
 #endif
 
 // Timer/counter used to generate step pulses and other sub-millisecond timings

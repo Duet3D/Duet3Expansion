@@ -28,7 +28,7 @@
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-# include <InputMonitors/StrainGauge.h>
+# include <InputMonitors/StrainEffector.h>
 #endif
 
 #if SUPPORT_INDUCTIVE_HEATER
@@ -117,8 +117,8 @@ bool IoPort::SetMode(PinAccess access) noexcept
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-	// The strain gauge is a virtual pin that is always enabled and can only be used as a digital input
-	if (IsStrainGauge())
+	// The strain effector is a virtual pin that is always enabled and can only be used as a digital input
+	if (IsStrainEffector())
 	{
 		return access == PinAccess::read;
 	}
@@ -212,9 +212,9 @@ bool IoPort::ReadDigital() const noexcept
 	if (IsValid())
 	{
 #if SUPPORT_STRAIN_EFFECTOR
-		if (IsStrainGauge())
+		if (IsStrainEffector())
 		{
-			return StrainGauge::IsTriggered();
+			return StrainEffector::IsTriggered();
 		}
 #endif
 		const bool b = ReadPin(pin);

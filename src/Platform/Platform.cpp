@@ -47,7 +47,7 @@
 #endif
 
 #if SUPPORT_STRAIN_EFFECTOR
-# include <InputMonitors/StrainGauge.h>
+# include <InputMonitors/StrainEffector.h>
 #endif
 
 #if SUPPORT_CLOSED_LOOP
@@ -942,7 +942,7 @@ void Platform::Init()
 	loadCellAdc = new ADS131M02;
 #endif
 #if SUPPORT_STRAIN_EFFECTOR
-	StrainGauge::Init();
+	StrainEffector::Init();
 #endif
 #if SUPPORT_LP5817
 	ledStatusControl = new LedStatusControl(LP5817_I2CChannel);
